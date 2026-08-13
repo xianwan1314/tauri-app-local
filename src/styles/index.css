@@ -1,0 +1,68 @@
+@import "./variables.css";
+@import "./reset.css";
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(64, 158, 255, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 24%),
+    linear-gradient(180deg, #f5f7fb 0%, #eef2f8 100%);
+}
+
+.page-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.hero-card,
+.section-card {
+  border: 1px solid var(--app-border-color);
+  border-radius: var(--app-radius-xl);
+  background: var(--app-surface-color);
+  box-shadow: var(--app-shadow);
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.section-description {
+  margin: 0;
+  color: var(--app-text-secondary);
+  line-height: 1.7;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-grid > * {
+  grid-column: span 12;
+}
+
+.soft-text {
+  color: var(--app-text-secondary);
+}
+
+.code-block {
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border-radius: 18px;
+  background: #0f172a;
+  color: #dbeafe;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .card-grid--2 > * {
+    grid-column: span 6;
+  }
+
+  .card-grid--3 > * {
+    grid-column: span 4;
+  }
+}

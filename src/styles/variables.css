@@ -1,0 +1,13 @@
+:root {
+  --app-font-family:
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --app-text-primary: #18212f;
+  --app-text-secondary: #4b5565;
+  --app-text-tertiary: #6b7280;
+  --app-border-color: rgba(148, 163, 184, 0.24);
+  --app-surface-color: rgba(255, 255, 255, 0.78);
+  --app-surface-color-strong: rgba(255, 255, 255, 0.92);
+  --app-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  --app-radius-lg: 24px;
+  --app-radius-xl: 32px;
+}
