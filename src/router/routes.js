@@ -4,22 +4,13 @@ export const routes = [
   {
     path: "/",
     component: AppLayout,
-    redirect: "/dashboard",
     children: [
       {
-        path: "dashboard",
+        path: "",
         name: "dashboard",
         component: () => import("@/views/dashboard/index.vue"),
         meta: {
-          title: "控制台",
-        },
-      },
-      {
-        path: "examples",
-        name: "examples",
-        component: () => import("@/views/examples/index.vue"),
-        meta: {
-          title: "基础配置",
+          title: "Boot Patch Workbench",
         },
       },
     ],

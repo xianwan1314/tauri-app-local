@@ -2,10 +2,7 @@
 @import "./reset.css";
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(64, 158, 255, 0.18), transparent 28%),
-    radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 24%),
-    linear-gradient(180deg, #f5f7fb 0%, #eef2f8 100%);
+  background: var(--app-page-background);
 }
 
 .page-grid {
@@ -13,56 +10,99 @@ body {
   gap: 20px;
 }
 
-.hero-card,
-.section-card {
-  border: 1px solid var(--app-border-color);
-  border-radius: var(--app-radius-xl);
-  background: var(--app-surface-color);
-  box-shadow: var(--app-shadow);
+.app-chip {
+  --app-chip-border: rgba(178, 190, 220, 0.38);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(245, 248, 255, 0.78)
+  );
+  --app-chip-text: #475776;
+  border-color: var(--app-chip-border) !important;
+  background: var(--app-chip-background) !important;
+  color: var(--app-chip-text) !important;
+  box-shadow: 0 8px 22px rgba(123, 144, 190, 0.08);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
 }
 
-.section-title {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 3vw, 28px);
+.el-tag.app-chip {
+  min-height: 36px;
+  padding: 0 16px;
+  line-height: 34px;
+  font-weight: 500;
 }
 
-.section-description {
-  margin: 0;
-  color: var(--app-text-secondary);
-  line-height: 1.7;
+.el-button.app-chip {
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 500;
 }
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
+.el-button.app-chip:not(.is-disabled):hover,
+.el-button.app-chip:not(.is-disabled):focus-visible {
+  border-color: var(--app-chip-border) !important;
+  background: var(--app-chip-background) !important;
+  color: var(--app-chip-text) !important;
+  box-shadow: 0 12px 24px rgba(123, 144, 190, 0.12);
+  transform: translateY(-1px);
 }
 
-.card-grid > * {
-  grid-column: span 12;
+.el-button.app-chip.is-disabled {
+  opacity: 0.62;
+  box-shadow: none;
 }
 
-.soft-text {
-  color: var(--app-text-secondary);
+.app-chip--violet {
+  --app-chip-border: rgba(186, 170, 255, 0.42);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(247, 242, 255, 0.95),
+    rgba(235, 224, 255, 0.88)
+  );
+  --app-chip-text: #7a4fe0;
 }
 
-.code-block {
-  margin: 0;
-  padding: 16px;
-  overflow: auto;
-  border-radius: 18px;
-  background: #0f172a;
-  color: #dbeafe;
-  font-size: 14px;
-  line-height: 1.7;
+.app-chip--blue {
+  --app-chip-border: rgba(157, 201, 255, 0.42);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(242, 248, 255, 0.96),
+    rgba(223, 238, 255, 0.9)
+  );
+  --app-chip-text: #2f73d9;
 }
 
-@media (min-width: 768px) {
-  .card-grid--2 > * {
-    grid-column: span 6;
-  }
+.app-chip--green {
+  --app-chip-border: rgba(153, 223, 198, 0.42);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(241, 253, 247, 0.96),
+    rgba(223, 246, 236, 0.9)
+  );
+  --app-chip-text: #1e9b63;
+}
 
-  .card-grid--3 > * {
-    grid-column: span 4;
-  }
+.app-chip--amber {
+  --app-chip-border: rgba(248, 205, 143, 0.46);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(255, 249, 239, 0.97),
+    rgba(255, 236, 206, 0.92)
+  );
+  --app-chip-text: #c77a11;
+}
+
+.app-chip--rose {
+  --app-chip-border: rgba(245, 171, 190, 0.46);
+  --app-chip-background: linear-gradient(
+    180deg,
+    rgba(255, 243, 247, 0.97),
+    rgba(255, 226, 235, 0.92)
+  );
+  --app-chip-text: #d35579;
 }

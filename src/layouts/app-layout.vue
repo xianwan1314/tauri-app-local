@@ -1,197 +1,241 @@
 <script setup>
-import { computed } from "vue";
-import { useRoute } from "vue-router";
-import { APP_DESCRIPTION, APP_TAGS, APP_TITLE } from "@/constants/app";
-import { navigationMenus } from "@/constants/navigation";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { APP_BADGES, APP_SUBTITLE } from "@/constants/app";
+import { getSaying } from "@/services/modules/saying";
 
-const route = useRoute();
+const heroDescription = ref(APP_SUBTITLE);
+const badgeToneClasses = {
+  violet: "shell-badge--violet",
+  blue: "shell-badge--blue",
+  green: "shell-badge--green",
+  amber: "shell-badge--amber",
+};
 
-const activeMenu = computed(() => route.meta?.activeMenu || route.path);
+let sayingTimerId = null;
+let sayingAbortController = null;
+
+async function fetchHeroDescription() {
+  sayingAbortController?.abort();
+  sayingAbortController = new AbortController();
+
+  try {
+    const nextSaying = await getSaying(sayingAbortController.signal);
+
+    if (nextSaying) {
+      heroDescription.value = nextSaying;
+    }
+  } catch (error) {
+    if (error?.name !== "AbortError") {
+      console.error("获取一言文案失败", error);
+    }
+  }
+}
+
+onMounted(() => {
+  fetchHeroDescription();
+  sayingTimerId = window.setInterval(fetchHeroDescription, 5000);
+});
+
+onBeforeUnmount(() => {
+  if (sayingTimerId) {
+    window.clearInterval(sayingTimerId);
+  }
+
+  sayingAbortController?.abort();
+});
 </script>
 
 <template>
-  <el-container class="app-shell">
-    <el-aside class="shell-aside" width="280px">
-      <aside class="sidebar-panel">
-        <section class="brand-card">
-          <el-tag effect="dark" round type="primary">Open Source Starter</el-tag>
-          <h1>{{ APP_TITLE }}</h1>
-          <p>{{ APP_DESCRIPTION }}</p>
-        </section>
+  <div class="app-shell">
+    <header class="shell-hero">
 
-        <nav aria-label="主导航" class="menu-nav">
-          <el-menu :default-active="activeMenu" class="menu-panel" router>
-            <el-menu-item
-              v-for="item in navigationMenus"
-              :key="item.index"
-              :index="item.index"
-            >
-              <el-icon>
-                <component :is="item.icon" />
-              </el-icon>
-              <span>{{ item.title }}</span>
-            </el-menu-item>
-          </el-menu>
-        </nav>
-      </aside>
-    </el-aside>
-
-    <el-container class="shell-main">
-      <el-header class="shell-header" height="auto">
-        <header class="header-panel">
-          <div>
-            <p class="header-panel__eyebrow">基础框架</p>
-            <h2>{{ route.meta?.title || APP_TITLE }}</h2>
+      <div class="shell-hero__inner">
+        <div class="shell-hero__copy">
+          <div class="shell-hero__description-wrap">
+            <Transition name="hero-description" mode="out-in">
+              <p :key="heroDescription" class="shell-hero__description">
+                {{ heroDescription }}
+              </p>
+            </Transition>
           </div>
 
-          <el-space wrap>
+          <el-space wrap class="shell-hero__badges">
             <el-tag
-              v-for="tag in APP_TAGS"
-              :key="tag"
+              v-for="item in APP_BADGES"
+              :key="item.label"
               effect="plain"
               round
               size="large"
+              :class="['shell-badge', badgeToneClasses[item.tone]]"
             >
-              {{ tag }}
+              {{ item.label }}
             </el-tag>
           </el-space>
-        </header>
-      </el-header>
+        </div>
+      </div>
+    </header>
 
-      <el-main class="shell-content">
-        <main>
-          <router-view />
-        </main>
-      </el-main>
-    </el-container>
-  </el-container>
+    <main class="shell-main">
+      <router-view />
+    </main>
+  </div>
 </template>
 
 <style scoped>
 .app-shell {
-  min-height: 100vh;
-}
-
-.shell-aside {
-  position: sticky;
-  top: 0;
-  align-self: flex-start;
-  min-height: 100vh;
-  padding: 20px 0 20px 20px;
-  background: transparent;
-}
-
-.sidebar-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  height: calc(100vh - 40px);
-  padding: 24px;
-  border: 1px solid var(--app-border-color);
-  border-radius: var(--app-radius-xl);
-  background: var(--app-surface-color);
-  box-shadow: var(--app-shadow);
-  backdrop-filter: blur(22px);
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 12px;
 }
 
-.brand-card {
+.shell-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(250, 251, 255, 0.96), rgba(244, 247, 255, 0.94)),
+    radial-gradient(circle at 10% 10%, rgba(167, 184, 255, 0.18), transparent 32%),
+    radial-gradient(circle at 88% 0%, rgba(175, 224, 217, 0.14), transparent 28%);
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.shell-hero__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
-.brand-card h1 {
+.shell-hero__copy {
+  animation: hero-rise 520ms ease both;
+}
+
+.shell-hero__description {
+  width: 100%;
   margin: 0;
-  font-size: 28px;
-  line-height: 1.2;
+  color: #596887;
+  font-size: 15px;
+  line-height: 1.85;
 }
 
-.brand-card p {
-  margin: 0;
-  color: var(--app-text-secondary);
-  line-height: 1.7;
+.shell-hero__description-wrap {
+  display: grid;
+  align-items: start;
+  width: 100%;
+  min-height: calc(15px * 1.85);
+  margin-top: 6px;
 }
 
-.menu-nav {
-  flex: 1;
+.shell-hero__description-wrap :deep(.hero-description-enter-active),
+.shell-hero__description-wrap :deep(.hero-description-leave-active) {
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease,
+    filter 240ms ease;
 }
 
-.menu-panel {
-  border-right: none;
-  background: transparent;
+.shell-hero__description-wrap :deep(.hero-description-enter-from),
+.shell-hero__description-wrap :deep(.hero-description-leave-to) {
+  opacity: 0;
+  filter: blur(6px);
+}
+
+.shell-hero__description-wrap :deep(.hero-description-enter-from) {
+  transform: translateY(8px);
+}
+
+.shell-hero__description-wrap :deep(.hero-description-leave-to) {
+  transform: translateY(-8px);
+}
+
+.shell-hero__description-wrap :deep(.hero-description-enter-to),
+.shell-hero__description-wrap :deep(.hero-description-leave-from) {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.shell-hero__badges {
+  margin-top: 8px;
+}
+
+.shell-badge {
+  box-shadow: 0 8px 22px rgba(123, 144, 190, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.shell-badge--violet {
+  border-color: rgba(186, 170, 255, 0.42);
+  background: linear-gradient(180deg, rgba(247, 242, 255, 0.95), rgba(235, 224, 255, 0.88));
+  color: #7a4fe0;
+}
+
+.shell-badge--blue {
+  border-color: rgba(157, 201, 255, 0.42);
+  background: linear-gradient(180deg, rgba(242, 248, 255, 0.96), rgba(223, 238, 255, 0.9));
+  color: #2f73d9;
+}
+
+.shell-badge--green {
+  border-color: rgba(153, 223, 198, 0.42);
+  background: linear-gradient(180deg, rgba(241, 253, 247, 0.96), rgba(223, 246, 236, 0.9));
+  color: #1e9b63;
+}
+
+.shell-badge--amber {
+  border-color: rgba(248, 205, 143, 0.46);
+  background: linear-gradient(180deg, rgba(255, 249, 239, 0.97), rgba(255, 236, 206, 0.92));
+  color: #c77a11;
+}
+
+.shell-hero__blur {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  filter: blur(30px);
+  opacity: 0.78;
 }
 
 .shell-main {
-  min-width: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.shell-header {
-  padding: 20px 20px 0 0;
-  background: transparent;
-}
-
-.header-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px 28px;
-  border: 1px solid var(--app-border-color);
-  border-radius: var(--app-radius-xl);
-  background: var(--app-surface-color-strong);
-  box-shadow: var(--app-shadow);
-}
-
-.header-panel__eyebrow {
-  margin: 0 0 8px;
-  color: var(--app-text-tertiary);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.header-panel h2 {
-  margin: 0;
-  font-size: clamp(24px, 4vw, 32px);
-}
-
-.shell-content {
-  padding: 20px 20px 20px 0;
-}
-
-@media (max-width: 1024px) {
-  .app-shell {
-    display: block;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 
-  .shell-aside {
-    position: static;
-    min-height: auto;
-    padding: 20px 20px 0;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  .sidebar-panel {
-    height: auto;
-  }
-
-  .shell-header {
-    padding: 20px 20px 0;
-  }
-
-  .shell-content {
-    padding: 20px;
+@media (max-width: 980px) {
+  .shell-hero__inner {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  .sidebar-panel,
-  .header-panel {
-    padding: 20px;
-    border-radius: var(--app-radius-lg);
+  .shell-hero {
+    padding-top: 26px;
   }
 
-  .header-panel {
-    align-items: flex-start;
-    flex-direction: column;
+  .shell-main {
+    padding: 8px 16px 20px;
   }
 }
 </style>

@@ -7,6 +7,10 @@ import "@/styles/index.css";
 
 const app = createApp(App);
 
+document.addEventListener('contextmenu', (event) => {
+  event.preventDefault();
+});
+
 app.use(store);
 app.use(router);
 setupElementPlus(app);

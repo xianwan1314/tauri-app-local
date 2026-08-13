@@ -1,13 +1,18 @@
 :root {
-  --app-font-family:
-    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --app-text-primary: #18212f;
-  --app-text-secondary: #4b5565;
-  --app-text-tertiary: #6b7280;
-  --app-border-color: rgba(148, 163, 184, 0.24);
-  --app-surface-color: rgba(255, 255, 255, 0.78);
-  --app-surface-color-strong: rgba(255, 255, 255, 0.92);
-  --app-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  --app-font-family: "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --app-text-primary: #162033;
+  --app-text-secondary: #5f6d87;
+  --app-text-tertiary: #8793ad;
+  --app-border-color: rgba(188, 198, 222, 0.4);
+  --app-surface-color: rgba(255, 255, 255, 0.8);
+  --app-surface-color-strong: rgba(255, 255, 255, 0.94);
+  --app-accent-soft: #6e7ef8;
+  --app-page-background:
+    radial-gradient(circle at 6% 8%, rgba(180, 194, 255, 0.14), transparent 26%),
+    radial-gradient(circle at 92% 0%, rgba(182, 230, 222, 0.12), transparent 24%),
+    linear-gradient(180deg, #f6f7fb 0%, #f2f5fb 52%, #eef2f8 100%);
+  --app-shadow: 0 18px 48px rgba(85, 103, 143, 0.08);
+  --app-shadow-soft: 0 8px 24px rgba(99, 117, 156, 0.06);
   --app-radius-lg: 24px;
   --app-radius-xl: 32px;
 }
